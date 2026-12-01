@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio Irvin Hafiz Ramdhani — Hi, saya Irvin Hafiz Ramdhani">
+  <title>Irvin Hafiz Ramdhani — Web Developer &amp; UI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const savedAccent = localStorage.getItem('portfolio-accent');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+      if (savedAccent) document.documentElement.setAttribute('data-accent', savedAccent);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Ambient Studio Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Beranda Irvin Hafiz Ramdhani">
+        <span class="brand-mark" aria-hidden="true">IHR</span>
+        <span class="brand-text">Irvin<span class="accent"></span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#keunggulan" class="nav-link">Keunggulan</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#pengalaman" class="nav-link">Pengalaman</a>
+        <a href="#proyek" class="nav-link">Karya</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Buka Command Palette (Ctrl+K)" title="Navigasi Cepat (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="cmd-label">Menu Cepat</span>
+          <kbd class="mono">Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema terang atau gelap" title="Ganti Tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-sm btn-outline nav-cv-btn" data-open-cv>CV</button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="brand-text">Irvin<span class="accent">.dev</span></span>
+        <button type="button" class="icon-btn" id="menu-close" aria-label="Tutup menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Navigasi seluler">
+        <a href="#keunggulan" class="mobile-nav-link">Keunggulan</a>
+        <a href="#tentang" class="mobile-nav-link">Tentang</a>
+        <a href="#pengalaman" class="mobile-nav-link">Pengalaman</a>
+        <a href="#proyek" class="mobile-nav-link">Karya</a>
+        <a href="#kontak" class="mobile-nav-link">Kontak</a>
+      </nav>
+      <button type="button" class="btn btn-primary btn-full" data-open-cv>Lihat CV</button>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-top-pills">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Tersedia untuk proyek baru
+            </div>
+            <div class="accent-switcher" role="group" aria-label="Pilih warna aksen">
+              <button type="button" class="swatch swatch-indigo active" data-set-accent="indigo" aria-label="Tema aksen Indigo" title="Indigo"></button>
+              <button type="button" class="swatch swatch-emerald" data-set-accent="emerald" aria-label="Tema aksen Emerald" title="Emerald"></button>
+              <button type="button" class="swatch swatch-amber" data-set-accent="amber" aria-label="Tema aksen Amber" title="Amber"></button>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm Irvin Hafiz Ramdhani <span class="serif-italic gradient-text"> Enjoy</span> &amp; Let's start.
+          </h1>
+
+          <p class="hero-subtitle">
+            Halo, saya <strong>Irvin Hafiz Ramdhani</strong> — <span class="rotating-role" id="rotating-role">Web Developer</span>. Mahasiswa Informatika di UIN Sultan Maulana Hasanuddin Banten yang berfokus pada pengembangan web dan back-end. Berpengalaman membangun aplikasi web yang efisien menggunakan Laravel, PHP, JavaScript, dan MySQL.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyek" class="btn btn-primary">
+              Jelajahi Karya
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#kontak" class="btn btn-secondary">Hubungi Saya</a>
+            <button type="button" class="btn btn-ghost" data-open-cv></button>
+          </div>
+
+          <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-value" data-count="10" data-suffix="+">10+</span>
+            <span class="metric-label">Proyek &amp; Studi Kasus</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" data-count="5" data-suffix="+">5+</span>
+            <span class="metric-label">Teknologi Utama</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" data-count="100" data-suffix="%">100%</span>
+            <span class="metric-label">Standar Kode &amp; Data</span>
+          </div>
+        </div>
+        </div>
+
+        <!-- Interactive 3D Tilt Studio Profile Card -->
+        <aside class="hero-card-wrap reveal" aria-label="Kartu profil interaktif">
+          <div class="hero-card spotlight-card" id="tilt-card">
+            <div class="card-badge-row">
+              <span class="mono card-tag">DEVELOPER PROFILE</span>
+              <span class="mono live-clock" id="live-clock" aria-label="Waktu lokal Jakarta">WIB --:--</span>
+            </div>
+
+            <div class="photo-stage">
+              <img src="assets/profile.jpg" alt="Foto profil Irvin Hafiz Ramdhani" class="profile-photo">
+            </div>
+
+            <div class="profile-identity">
+              <h2 class="profile-name">Irvin Hafiz Ramdhani</h2>
+              <p class="profile-role">Software Engineer · Web &amp; UI</p>
+              <p class="profile-location">Indonesia, Banten, Kota Serang.</p>
+            </div>
+
+            <div class="now-building" aria-label="Aktivitas saat ini">
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="now-text">
+                <span class="now-label mono">SEDANG FOKUS</span>
+                <span class="now-title">Python</span>
+              </div>
+            </div>
+
+            <div class="profile-socials">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+                GitHub
+              </a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+                LinkedIn
+              </a>
+              <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Dribbble">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"></path>
+                </svg>
+                Dribbble
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Bento Showcase: Keunggulan -->
+    <section class="section" id="keunggulan">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Pendekatan Kerja</span>
+          <h2 class="section-title">Sederhana di permukaan, <span class="serif-italic">matang</span> di balik layar.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide spotlight-card reveal">
+           <div class="bento-text">
+           <span class="bento-kicker mono">01 · WEB &amp; ANTARMUKA</span>
+           <h3>Antarmuka yang responsif dan intuitif</h3>
+           <p>Merancang tampilan aplikasi web yang bersih, terstruktur, dan nyaman diakses di berbagai ukuran layar menggunakan HTML, CSS, dan JavaScript.</p>
+         </div>
+            <div class="bento-visual visual-ui" aria-hidden="true">
+              <div class="mini-ui-pill"><span></span>Adaptive Theme</div>
+              <div class="mini-ui-bars">
+                <div class="mini-bar active"></div>
+                <div class="mini-bar"></div>
+                <div class="mini-bar"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-visual visual-gauge" aria-hidden="true">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="40" class="gauge-track" />
+                <circle cx="50" cy="50" r="40" class="gauge-fill" />
+              </svg>
+              <span class="gauge-num mono">99</span>
+            </div>
+            <div class="bento-text">
+           <span class="bento-kicker mono">02 · KUALITAS DATA</span>
+           <h3>Validasi akurat sejak input pertama</h3>
+           <p>Menerapkan pola Regular Expression (Regex) dan standar metadata CKAN untuk memastikan konsistensi format serta mencegah duplikasi data.</p>
+         </div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-visual visual-nodes" aria-hidden="true">
+              <span class="node">UI</span>
+              <span class="node-line"></span>
+              <span class="node">API</span>
+              <span class="node-line"></span>
+              <span class="node">DB</span>
+            </div>
+            <div class="bento-text">
+           <span class="bento-kicker mono">03 · FULL-STACK &amp; API</span>
+           <h3>End-to-End Terintegrasi</h3>
+           <p>Mengembangkan sistem secara menyeluruh mulai dari antarmuka pengguna, logika backend Laravel, REST API, hingga relasi basis data MySQL yang terukur.</p>
+         </div>
+          </article>
+
+          <article class="bento-card bento-wide spotlight-card reveal">
+           <div class="bento-text">
+              <span class="bento-kicker mono">04 · OTOMASI &amp; KODE BERSIH</span>
+              <h3>Arsitektur modular yang mudah dirawat</h3>
+              <p>Menulis kode PHP dan Python yang terstruktur serta terdokumentasi rapi untuk mengotomatiskan pengolahan data dan memudahkan pengembangan tim.</p>
+            </div>
+            <div class="bento-code mono" aria-hidden="true">
+              <div><span class="tok-kw">const</span> <span class="tok-fn">validateMeta</span> = (title) =&gt; ({</div>
+              <div>&nbsp;&nbsp;standard: <span class="tok-str">'CKAN-Ready'</span>,</div>
+              <div>&nbsp;&nbsp;regex: <span class="tok-str">'Verified'</span></div>
+              <div>});</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang & Stack -->
+    <section class="section section-alt" id="tentang">
+      <div class="container about-layout">
+        <div class="about-intro reveal">
+          <span class="section-eyebrow">Tentang &amp; Stack</span>
+          <h2 class="section-title">Teknologi & Minat.</h2>
+         <p>
+           Saya Irvin Hafiz Ramdhani, mahasiswa Program Studi Informatika yang berfokus pada pengembangan aplikasi web serta tata kelola kualitas data. Melalui pengalaman magang di Diskominfo Provinsi Banten, saya terlibat langsung dalam pengelolaan portal Satu Data Banten berbasis CKAN serta penerapan validasi metadata menggunakan Regular Expression (Regex).
+         </p>
+         <p>
+           Saya antusias mempelajari bagaimana sebuah sistem dibangun secara menyeluruh—mulai dari perancangan antarmuka yang responsif, pengembangan backend dengan Laravel dan PHP, hingga pengelolaan basis data MySQL yang terstruktur dan mudah dirawat.
+         </p>
+        </div>
+
+       <div class="skills-panel spotlight-card reveal">
+            <div class="skill-group">
+              <h3>WEB DEVELOPMENT</h3>
+              <ul class="tag-list">
+                <li>Laravel</li>
+                <li>PHP</li>
+                <li>HTML5 &amp; CSS3</li>
+                <li>JavaScript</li>
+                <li>REST API</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>PROGRAMMING &amp; DATA</h3>
+              <ul class="tag-list">
+                <li>Python</li>
+                <li>MySQL</li>
+                <li>Regular Expression (Regex)</li>
+                <li>CKAN Portal</li>
+                <li>Data Validation</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>TOOLS &amp; WORKFLOW</h3>
+              <ul class="tag-list">
+                <li>Git &amp; GitHub</li>
+                <li>VS Code</li>
+                <li>Database Design</li>
+                <li>System Integration</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>AREAS OF INTEREST</h3>
+              <ul class="tag-list">
+                <li>Full-Stack Web Engineering</li>
+                <li>Data Governance &amp; Automation</li>
+                <li>Artificial Intelligence</li>
+              </ul>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman -->
+    <section class="section" id="pengalaman">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Pengalaman</span>
+          <h2 class="section-title">Jejak karier &amp; kontribusi nyata.</h2>
+        </div>
+
+        <div class="exp-list">
+          <article class="exp-row reveal">
+            <div class="exp-period mono">2026 Februari — Juli</div>
+            <div class="exp-main">
+              <div class="exp-title-row">
+                <h3>Dinas Komunikasi, Informatika, Statistik dan Persandian Provinsi Banten</h3>
+              </div>
+              <p>Selama magang saya membangun aplikasi web untuk memvalidasi dan menstandarkan metadata dataset pada portal Satu Data. Persoalannya nyata: ratusan judul dataset ditulis dengan kapitalisasi yang tidak konsisten, sehingga URL yang dihasilkan tidak seragam. Saya menyelesaikannya dengan validasi berbasis regular expression dan pembuatan slug otomatis berformat CKAN.</p>
+            </div>
+          </article>
+           <article class="exp-row reveal">
+            <div class="exp-period mono">2023 — Sekarang</div>
+            <div class="exp-main">
+              <div class="exp-title-row">
+                <h3>S1 Informatika · Mahasiswa Aktif</h3>
+              </div>
+              <p>Mempelajari rekayasa perangkat lunak, struktur data, basis data relasional, serta pengembangan sistem web terintegrasi melalui berbagai proyek dan studi kasus.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek Pilihan -->
+<section class="section section-alt" id="proyek">
+  <div class="container">
+    <div class="section-head section-head-row reveal">
+      <div>
+        <span class="section-eyebrow">Karya Pilihan</span>
+        <h2 class="section-title">Proyek yang dibangun dengan penuh perhatian.</h2>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter kategori proyek">
+        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+        <button type="button" class="filter-btn" data-filter="webapp" role="tab" aria-selected="false">Web App</button>
+        <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; API</button>
+        <button type="button" class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python</button>
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+      <!-- Proyek 1: Magang Diskominfo Banten -->
+      <article class="project-card spotlight-card reveal" data-category="webapp">
+        <div class="project-thumb thumb-indigo">
+          <div class="project-thumb-top">
+            <span class="project-badge">Web App</span>
+            <span class="project-kpi mono">CKAN &amp; Regex</span>
+          </div>
+          <svg class="project-svg-preview" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <path d="M10 72 C 55 68, 80 28, 130 44 C 175 58, 210 18, 260 30 C 285 36, 300 18, 310 14" stroke="rgba(255,255,255,0.85)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M10 72 C 55 68, 80 28, 130 44 C 175 58, 210 18, 260 30 C 285 36, 300 18, 310 14 L 310 88 L 10 88 Z" fill="rgba(255,255,255,0.12)"/>
+            <circle cx="260" cy="30" r="5" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3>Validator Metadata — Satu Data Banten</h3>
+          <p>Aplikasi web untuk memvalidasi dan menstandarkan judul dataset serta membuat slug URL otomatis berformat CKAN.</p>
+          <div class="project-footer-row">
+            <span class="project-tech mono">Laravel · PHP · Regex · MySQL</span>
+            <button type="button" class="project-link" data-open-project="satudata">Detail Karya &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Proyek 2: Sistem Informasi Akademik -->
+      <article class="project-card spotlight-card reveal" data-category="webapp">
+        <div class="project-thumb thumb-emerald">
+          <div class="project-thumb-top">
+            <span class="project-badge">Web App</span>
+            <span class="project-kpi mono">Multi-Role CRUD</span>
+          </div>
+          <svg class="project-svg-preview" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <rect x="16" y="18" width="84" height="54" rx="10" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.35)"/>
+            <rect x="116" y="18" width="84" height="54" rx="10" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.45)"/>
+            <rect x="216" y="18" width="88" height="54" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)"/>
+            <circle cx="38" cy="45" r="10" fill="rgba(255,255,255,0.65)"/>
+            <rect x="130" y="34" width="56" height="8" rx="4" fill="rgba(255,255,255,0.75)"/>
+            <rect x="130" y="48" width="38" height="8" rx="4" fill="rgba(255,255,255,0.45)"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3>SIAKAD Mini — Manajemen Akademik</h3>
+          <p>Sistem informasi pengelolaan KRS, jadwal perkuliahan, dan rekap nilai mahasiswa dengan hak akses bertingkat.</p>
+          <div class="project-footer-row">
+            <span class="project-tech mono">Laravel · JavaScript · MySQL</span>
+            <button type="button" class="project-link" data-open-project="siakad">Detail Karya &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Proyek 3: REST API Layanan Publik -->
+      <article class="project-card spotlight-card reveal" data-category="backend">
+        <div class="project-thumb thumb-amber">
+          <div class="project-thumb-top">
+            <span class="project-badge">Backend &amp; API</span>
+            <span class="project-kpi mono">RESTful JSON</span>
+          </div>
+          <svg class="project-svg-preview" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <rect x="16" y="14" width="88" height="64" rx="8" fill="rgba(15,23,42,0.3)"/>
+            <rect x="24" y="24" width="72" height="16" rx="4" fill="rgba(255,255,255,0.3)"/>
+            <rect x="24" y="46" width="72" height="16" rx="4" fill="rgba(255,255,255,0.2)"/>
+            <rect x="116" y="14" width="88" height="64" rx="8" fill="rgba(15,23,42,0.3)"/>
+            <rect x="124" y="24" width="72" height="22" rx="4" fill="rgba(255,255,255,0.35)"/>
+            <rect x="216" y="14" width="88" height="64" rx="8" fill="rgba(15,23,42,0.3)"/>
+            <rect x="224" y="24" width="72" height="16" rx="4" fill="rgba(255,255,255,0.25)"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3>BantenHub — Layanan REST API</h3>
+          <p>Arsitektur API terpadu untuk pertukaran data antar aplikasi dengan autentikasi token dan validasi skema terstruktur.</p>
+          <div class="project-footer-row">
+            <span class="project-tech mono">PHP · Laravel API · MySQL</span>
+            <button type="button" class="project-link" data-open-project="bantenhub">Detail Karya &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Proyek 4: Otomasi Python -->
+      <article class="project-card spotlight-card reveal" data-category="python">
+        <div class="project-thumb thumb-slate">
+          <div class="project-thumb-top">
+            <span class="project-badge">Python</span>
+            <span class="project-kpi mono">Batch Processing</span>
+          </div>
+          <svg class="project-svg-preview" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <rect x="20" y="16" width="280" height="60" rx="10" fill="rgba(2,6,23,0.45)" stroke="rgba(255,255,255,0.18)"/>
+            <rect x="38" y="32" width="120" height="8" rx="4" fill="rgba(129,140,248,0.85)"/>
+            <rect x="38" y="48" width="190" height="8" rx="4" fill="rgba(52,211,153,0.75)"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3>PyData Cleaner — Otomasi Dataset</h3>
+          <p>Skrip Python untuk membersihkan data duplikat, menormalisasi format teks, dan memvalidasi file CSV secara massal.</p>
+          <div class="project-footer-row">
+            <span class="project-tech mono">Python · Pandas · Regex</span>
+            <button type="button" class="project-link" data-open-project="pydata">Detail Karya &rarr;</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <!-- Kontak -->
+    <section class="section" id="kontak">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-eyebrow">Kontak</span>
+          <h2 class="section-title">Mari ciptakan sesuatu yang <span class="serif-italic">berkesan</span> bersama.</h2>
+          <p class="contact-desc">
+            Terbuka untuk diskusi proyek freelance, atau peluang kerja paruh/penuh waktu.
+          </p>
+
+          <div class="email-box spotlight-card">
+            <div>
+              <span class="email-label">Email Langsung</span>
+              <a href="mailto:irvinhafiz9@gmail.com" class="email-value mono" id="email-text">irvinhafiz9@gmail.com</a>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" id="copy-email-btn">Salin Email</button>
+          </div>
+        </div>
+
+        <form class="contact-form spotlight-card reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Nama</label>
+              <input type="text" id="name" name="name" placeholder="Nama lengkap Anda" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="nama@email.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" rows="4" placeholder="Ceritakan singkat kebutuhan atau target waktu proyek Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> Irvin Hafiz Ramdhani.</p>
+      <a href="#top" class="back-to-top">Kembali ke atas &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Menu Cepat Command Palette" hidden>
+    <div class="modal-card cmd-card">
+      <div class="cmd-head">
+        <span class="mono cmd-title">MENU CEPAT</span>
+        <button type="button" class="icon-btn" data-close-modal="cmd-modal" aria-label="Tutup menu cepat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="cmd-list" role="menu">
+        <button type="button" class="cmd-item" data-cmd-scroll="#proyek"><span>Jelajahi Karya Pilihan</span><kbd class="mono">Go</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-scroll="#keunggulan"><span>Lihat Pendekatan Kerja</span><kbd class="mono">Go</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-scroll="#kontak"><span>Hubungi Irvin</span><kbd class="mono">Go</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-action="cv"><span>Buka Pratinjau CV</span><kbd class="mono">PDF</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-action="theme"><span>Ganti Tema Terang / Gelap</span><kbd class="mono">Theme</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-action="copy-email"><span>Salin Alamat Email</span><kbd class="mono">Copy</kbd></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Proyek -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="project-badge" id="modal-project-category">Kategori</span>
+          <h2 id="modal-project-title">Judul Proyek</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="project-modal" aria-label="Tutup detail proyek">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-project-summary"></p>
+        <div class="modal-detail-block">
+          <h4>Tantangan &amp; Solusi</h4>
+          <p id="modal-project-solution"></p>
+        </div>
+        <div class="modal-detail-block">
+          <h4>Teknologi</h4>
+          <ul class="tag-list" id="modal-project-tags"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="#kontak" class="btn btn-primary" data-close-modal="project-modal">Diskusikan Proyek</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="modal-project-repo">Repositori</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pratinjau CV -->
+  <div class="modal-backdrop" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header no-print">
+        <div>
+          <h2 id="cv-modal-title">Pratinjau CV</h2>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="print-cv-btn">Cetak / PDF</button>
+          <button type="button" class="icon-btn" data-close-modal="cv-modal" aria-label="Tutup pratinjau CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cv-sheet">
+        <div class="cv-top">
+          <div class="cv-identity">
+            <img src="assets/profile.jpg" alt="Foto Irvin Hafiz Ramdhani" class="cv-avatar">
+            <div>
+              <h3>Irvin Hafiz Ramdhani</h3>
+              <p class="cv-role">Web Developer &amp; Software Engineer</p>
+            </div>
+          </div>
+          <div class="cv-contact mono">
+            <div>irvinhafiz9@gmail.com</div>
+            <div>Banten, Indonesia</div>
+            <div>github.com/irvinhafizr17</div>
+          </div>
+        </div>
+        <hr class="cv-divider">
+        <div class="cv-section">
+          <h4>Ringkasan</h4>
+          <p>Saya Irvin Hafiz Ramdhani, mahasiswa program studi Informatika di Fakultas Sains, UIN Sultan Maulana Hasanuddin Banten. Ketertarikan saya ada pada cara sebuah sistem bekerja di balik layar — mulai dari struktur database, alur validasi data, sampai API yang menghubungkan antarmuka dengan logika bisnis.
+Selama magang di Dinas Komunikasi, Informatika, Statistik dan Persandian Provinsi Banten, saya membangun aplikasi web untuk memvalidasi dan menstandarkan metadata dataset pada portal Satu Data. Persoalannya nyata: ratusan judul dataset ditulis dengan kapitalisasi yang tidak konsisten, sehingga URL yang dihasilkan tidak seragam. Saya menyelesaikannya dengan validasi berbasis regular expression dan pembuatan slug otomatis berformat CKAN.
+Saya menikmati pekerjaan yang menggabungkan ketelitian dan dampak — kode yang bersih, performa yang ringan, dan antarmuka yang jelas bagi penggunanya. Saat ini saya terus memperdalam ekosistem Laravel serta praktik back-end yang aman dan mudah dirawat.</p>
+        </div>
+        <div class="cv-section">
+          <h4>Pengalaman</h4>
+          <ul>
+            <li><strong>Industri Diskominfo Provinsi Banten</strong> — Magang (Februari–Juli)</li>
+          </ul>
+        </div>
+        <div class="cv-section">
+          <h4>Keahlian</h4>
+          <p>HTML, CSS, Python, Laravel, Next.js, Node.js, PostgreSQL, Figma, Git.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
