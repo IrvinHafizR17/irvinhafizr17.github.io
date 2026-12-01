@@ -297,9 +297,9 @@ function initContactActions() {
   if (copyBtn) {
     copyBtn.addEventListener('click', copyEmailAddress);
   }
-
+  
   if (form) {
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const name = form.name.value.trim();
       const email = form.email.value.trim();
@@ -315,8 +315,45 @@ function initContactActions() {
         return;
       }
 
-      showToast(`Terima kasih, ${name}! Pesan Anda siap dikirim.`);
-      form.reset();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Kirim Pesan';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim...';
+      }
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: '7c68bb78-0d1f-4cbb-a0a5-5f5d7678dca9',
+            subject: `Pesan Baru dari Portofolio: ${name}`,
+            from_name: 'Website Portofolio Irvin',
+            name: name,
+            email: email,
+            message: message
+          })
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showToast(`Terima kasih, ${name}! Pesan Anda berhasil terkirim.`);
+          form.reset();
+        } else {
+          showToast('Gagal mengirim pesan. Silakan coba lagi.');
+        }
+      } catch (error) {
+        showToast('Terjadi kesalahan jaringan. Periksa koneksi Anda.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
 }
