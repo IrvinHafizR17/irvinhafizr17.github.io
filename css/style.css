@@ -1773,3 +1773,61 @@ h1, h2, h3, h4, p {
   .no-print { display: none !important; }
   .cv-sheet { border: none; padding: 0; }
 }
+.tech-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: rgba(11, 15, 23, 0.72);
+  backdrop-filter: blur(4px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 0;
+}
+
+.tech-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.tech-marquee:hover .tech-marquee__track {
+  animation-play-state: paused;
+}
+
+.tech-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.tech-marquee__group span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.tech-marquee__sep {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #10b981;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee__track {
+    animation: none;
+  }
+}
